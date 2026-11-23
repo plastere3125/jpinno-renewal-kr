@@ -2,15 +2,17 @@ name: Deploy prototype to GitHub Pages
 
 # 배포 경로
 # - main 에 push → main 배포 (기존과 동일)
-# - 예약: 2026-11-19 09:50 KST(00:50 UTC)에 release-261119 브랜치를 배포하고 main 을 그 브랜치로 맞춤
-#   (GitHub 예약 실행은 수 분~20분 늦게 시작될 수 있음 → 10시 전후 반영 목표)
-#   날짜 검사로 2026-11-19(KST) 외에는 실행해도 아무 것도 하지 않음
+# - 예약: 2026-11-27(KST) 10:50·11:05 두 번 시도 → release-261127 브랜치를 배포하고 main 을 그 브랜치로 맞춤
+#   (GitHub 예약 실행은 늦거나 누락될 수 있음 → 11:00 전후 반영 목표, 두 번째는 첫 번째가 누락됐을 때의 대비)
+#   날짜 검사로 2026-11-27(KST) 외에는 아무 것도 하지 않고, main 이 이미 release 와 같으면(배포 완료) 다시 하지 않음
+#   이전 예약(2026-11-19 release-261119)은 완료돼 제거
 # - 수동 실행(workflow_dispatch): ref 를 골라 빌드, deploy=false 면 빌드 검사만
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "50 0 19 11 *"
+    - cron: "50 1 27 11 *"
+    - cron: "5 2 27 11 *"
   workflow_dispatch:
     inputs:
       ref:
@@ -20,6 +22,10 @@ on:
       deploy:
         description: "실제 배포 여부 (false = 빌드 검사만)"
         default: true
+        type: boolean
+      promote:
+        description: "배포 후 main 을 이 브랜치로 맞춤 (예약 배포 대신 수동 실행할 때 true)"
+        default: false
         type: boolean
 
 permissions:
@@ -46,8 +52,11 @@ jobs:
             schedule)
               today=$(TZ=Asia/Seoul date +%F)
               echo "KST today: $today"
-              if [ "$today" = "2026-11-19" ]; then
-                echo "ref=release-261119" >> "$GITHUB_OUTPUT"
+              main_sha=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+              rel_sha=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/release-261127 | cut -f1)
+              echo "main=$main_sha release=$rel_sha"
+              if [ "$today" = "2026-11-27" ] && [ -n "$rel_sha" ] && [ "$main_sha" != "$rel_sha" ]; then
+                echo "ref=release-261127" >> "$GITHUB_OUTPUT"
                 echo "build=true" >> "$GITHUB_OUTPUT"
                 echo "deploy=true" >> "$GITHUB_OUTPUT"
                 echo "promote=true" >> "$GITHUB_OUTPUT"
@@ -58,7 +67,7 @@ jobs:
               echo "ref=${{ inputs.ref }}" >> "$GITHUB_OUTPUT"
               echo "build=true" >> "$GITHUB_OUTPUT"
               echo "deploy=${{ inputs.deploy }}" >> "$GITHUB_OUTPUT"
-              echo "promote=false" >> "$GITHUB_OUTPUT" ;;
+              if [ "${{ inputs.deploy }}" = "true" ] && [ "${{ inputs.promote }}" = "true" ]; then echo "promote=true" >> "$GITHUB_OUTPUT"; else echo "promote=false" >> "$GITHUB_OUTPUT"; fi ;;
             *)
               echo "ref=${{ github.sha }}" >> "$GITHUB_OUTPUT"
               echo "build=true" >> "$GITHUB_OUTPUT"
