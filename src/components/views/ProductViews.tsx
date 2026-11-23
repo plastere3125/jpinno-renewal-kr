@@ -3,7 +3,6 @@ import { PRODUCT_CATEGORIES, productsOf } from "@/content/ko/products";
 import { href, img, type Concept } from "@/lib/site";
 import type { Product, ProductCategory } from "@/lib/types";
 import { SectionTitle } from "@/components/shared/PageShell";
-import Lines from "@/components/shared/Lines";
 import { ButtonLink, ProductCard, SpecTable, ZoomImage } from "@/components/shared/Widgets";
 
 const sec = "wrap py-16 lg:py-24";
@@ -13,14 +12,10 @@ export function CategoryView({ concept, c }: { concept: Concept; c: ProductCateg
   return (
     <>
       <section className={sec}>
-        <div className="flex flex-col gap-4 border-b border-line pb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--c-eyebrow)]">{c.nameEn}</p>
-            <h2 className="mt-2 text-[26px] font-semibold text-[var(--c-heading)] lg:text-[32px]">{c.name}</h2>
-          </div>
-          <p className="max-w-[620px] text-[15.5px] leading-relaxed text-muted lg:text-right">
-            <Lines text={c.summary} />
-          </p>
+        {/* 카테고리 소개 문구는 상단 파란 패널로 이동(2026-11-23 클라이언트 요청) */}
+        <div className="border-b border-line pb-8">
+          <p className="sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--c-eyebrow)]">{c.nameEn}</p>
+          <h2 className="mt-2 text-[26px] font-semibold text-[var(--c-heading)] lg:text-[32px]">{c.name}</h2>
         </div>
         <p className="mt-6 text-[14px] text-muted">
           제품 <strong className="text-ink">{list.length}</strong>종

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PRODUCTS, categoryOf } from "@/content/ko/products";
+import { PRODUCTS, categoryOf, productsOf } from "@/content/ko/products";
 import { CONCEPTS, type Concept } from "@/lib/site";
 import PageShell from "@/components/shared/PageShell";
 import { ProductDetail } from "@/components/views/ProductViews";
@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ concept: stri
   const p = PRODUCTS.find((x) => x.slug === item)!;
   const c = categoryOf(category)!;
   return (
-    <PageShell concept={concept} section="products" current={category} title={c.name} trail={[{ label: p.name }]}>
+    <PageShell concept={concept} section="products" current={category} title={c.name} trail={[{ label: p.name }]} lead={c.summary} visual={productsOf(c.slug)[0].image} visualFit="contain">
       <ProductDetail concept={concept} p={p} />
     </PageShell>
   );

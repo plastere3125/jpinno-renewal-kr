@@ -21,21 +21,21 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     slug: "reactor",
     name: "반응기",
     nameEn: "Reactor",
-    summary: "다양한 화학 반응과 혼합 공정에 최적화된 반응 시스템으로,\n공정 조건에 따라 재질, 용량, 교반 방식의 맞춤 설계가 가능합니다.",
+    summary: "다양한 화학 반응과 혼합 공정에 최적화된 반응 시스템으로,\n공정 조건에 따라 재질, 용량, 교반 방식의 맞춤 설계가 가능합니다.",
     image: "products/hd/rt.webp",
   },
   {
     slug: "filter",
     name: "여과기",
     nameEn: "Filter",
-    summary: "파우더와 액체의 분리 및 여과 공정을 위한 산업용 여과장비입니다.\n원료 특성과 공정 조건에 맞춰 여과 구조와 운전 방식을 최적화할 수 있습니다.",
+    summary: "파우더와 액체의 분리 및 여과 공정을 위한 산업용 여과장비입니다.\n원료 특성과 공정 조건에 맞춰 여과 구조와 운전 방식을 최적화할 수 있습니다.",
     image: "products/hd/nf.webp",
   },
   {
     slug: "dryer",
     name: "건조기",
     nameEn: "Dryer",
-    summary: "수분과 용매를 효과적으로 제거하기 위한 다양한 건조 솔루션이 마련되어 있으며,\n원료 특성과 공정 조건에 따라 최적의 건조 솔루션을 제공해 드립니다.",
+    summary: "수분과 용매를 효과적으로 제거하기 위한 다양한 건조 솔루션이 마련되어 있으며,\n원료 특성과 공정 조건에 따라 최적의 건조 솔루션을 제공해 드립니다.",
     image: "products/hd/fd.webp",
   },
   {
@@ -49,7 +49,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     slug: "milling",
     name: "밀링⁠·⁠리파이너",
     nameEn: "Milling & Refiner",
-    summary: "원료의 분쇄, 입도 조절, 균질화를 위한 앞선 기술의 장비입니다.\n제품 특성과 목표 입도에 따라 최적의 Milling 방식과 솔루션을 제공합니다.",
+    summary: "원료의 분쇄, 입도 조절, 균질화를 위한 앞선 기술의 장비입니다.\n제품 특성과 목표 입도에 따라 최적의 Milling 방식과 솔루션을 제공합니다.",
     image: "products/hd/comill.webp",
   },
 ];

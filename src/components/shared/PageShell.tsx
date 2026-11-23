@@ -42,10 +42,12 @@ type Props = {
   trail?: { label: string; path?: string }[];
   lead?: string;
   visual?: string;
+  /** 장비 누끼 사진처럼 잘리면 안 되는 이미지: 밝은 배경 위에 전체가 보이게 */
+  visualFit?: "contain";
   children: React.ReactNode;
 };
 
-export default function PageShell({ concept, section, current, title, trail = [], lead, visual, children }: Props) {
+export default function PageShell({ concept, section, current, title, trail = [], lead, visual, visualFit, children }: Props) {
   const menu = NAV.find((m) => m.key === section);
   const tabs = menu?.children && menu.children.length > 1 ? menu.children : [];
   const crumbs = [
@@ -152,15 +154,28 @@ export default function PageShell({ concept, section, current, title, trail = []
                 {title}
               </h1>
               {slogan && (
-                <p className="max-w-[420px] text-[15.5px] leading-relaxed text-white/90 lg:text-[17px]" data-reveal style={{ ["--d" as string]: "120ms" }}>
-                  <Lines text={slogan} />
+                <p className="max-w-[420px] text-[15.5px] leading-relaxed text-white/90 [word-break:keep-all] lg:text-[17px]" data-reveal style={{ ["--d" as string]: "120ms" }}>
+                  {visualFit === "contain"
+                    ? slogan.split("\n").map((t, i) => (
+                        <span key={i} className={i ? "mt-2 block" : "block"}>
+                          {t}
+                        </span>
+                      ))
+                    : <Lines text={slogan} />}
                 </p>
               )}
             </div>
-            <div className="relative aspect-[16/9] bg-mist lg:aspect-auto">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(v)} alt="" className="absolute inset-0 size-full object-cover" />
-            </div>
+            {visualFit === "contain" ? (
+              <div className="relative aspect-[16/10] bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#eef1f6_75%)] lg:aspect-auto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img(v)} alt="" className="absolute inset-0 m-auto max-h-[80%] max-w-[80%] object-contain" />
+              </div>
+            ) : (
+              <div className="relative aspect-[16/9] bg-mist lg:aspect-auto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img(v)} alt="" className="absolute inset-0 size-full object-cover" />
+              </div>
+            )}
           </div>
         </div>
       </section>
