@@ -186,8 +186,8 @@ export const EPC_STEPS: { no: string; ko: string; en: string; lines: string[] }[
 
 /** 분야별 상세 부가 콘텐츠 */
 export const PROCESS_IMAGES: Record<string, { title: string; image: string }> = {
-  "secondary-battery": { title: "이차전지 믹싱 공정", image: "business/hd/battery-process.jpg" },
-  cosmetics: { title: "화장품 원료 생산 공정", image: "business/hd/cosmo-flow.jpg" },
+  "secondary-battery": { title: "이차 전지 MIXING PROCESS - JPI SCOPE", image: "business/hd/battery-process.jpg" },
+  cosmetics: { title: "화장품원료 생산 공정 - JPI SCOPE", image: "business/hd/cosmo-flow.jpg" },
 };
 
 /** 석유화학 사업 주요 제품(기존 석유화학 플랜트 페이지·카탈로그 10쪽) */
