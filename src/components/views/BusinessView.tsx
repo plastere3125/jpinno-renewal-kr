@@ -8,10 +8,11 @@ import { SectionTitle } from "@/components/shared/PageShell";
 import Lines from "@/components/shared/Lines";
 import { ButtonLink, ZoomImage } from "@/components/shared/Widgets";
 import BatteryProcess from "@/components/shared/BatteryProcess";
+import CosmeticsProcess from "@/components/shared/CosmeticsProcess";
 
 const sec = "wrap py-16 lg:py-24";
 // 11/30 이차전지 공정도 SVG 재작업본(BatteryProcess) — 사용자 지시로 보관만 하고 원본 이미지 표시. true로 바꾸면 새 도면 사용
-const SHOW_NEW_BATTERY_DIAGRAM = false;
+const SHOW_NEW_BATTERY_DIAGRAM = true;
 
 export default function BusinessView({ concept, b }: { concept: Concept; b: Business }) {
   const dark = concept === "concept-b";
@@ -84,6 +85,8 @@ export default function BusinessView({ concept, b }: { concept: Concept; b: Busi
             <div className="mt-10 rounded-[var(--c-radius)] bg-white p-4 lg:p-10">
               {SHOW_NEW_BATTERY_DIAGRAM && b.slug === "secondary-battery" ? (
                 <BatteryProcess />
+              ) : b.slug === "cosmetics" ? (
+                <CosmeticsProcess />
               ) : (
                 <ZoomImage src={process.image} alt={process.title} className="mx-auto w-fit" imgClass="mx-auto w-full max-w-[820px]" />
               )}
