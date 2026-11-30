@@ -149,7 +149,7 @@ export default function PageShell({ concept, section, current, title, trail = []
           {renderCrumbs()}
           {/* 카탈로그(260323) 제품·사업 페이지의 파란 세로 패널 + 큰 흰 제목을 웹 상단에 적용. 사진은 원색 그대로 */}
           <div className="mt-6 grid overflow-hidden rounded-[6px] lg:mt-8 lg:min-h-[440px] lg:grid-cols-[minmax(340px,36%)_1fr]">
-            <div className="relative flex flex-col justify-between gap-10 bg-sky p-7 text-white sm:p-10 lg:p-12">
+            <div className="relative flex flex-col justify-between gap-10 bg-brand p-7 text-white sm:p-10 lg:p-12">
               <h1 className="text-[38px] font-bold leading-[1.15] tracking-[-0.04em] [word-break:keep-all] lg:text-[54px]" data-reveal>
                 {title}
               </h1>

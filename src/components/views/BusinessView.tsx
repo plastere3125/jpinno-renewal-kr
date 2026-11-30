@@ -7,6 +7,7 @@ import type { Business } from "@/lib/types";
 import { SectionTitle } from "@/components/shared/PageShell";
 import Lines from "@/components/shared/Lines";
 import { ButtonLink, ZoomImage } from "@/components/shared/Widgets";
+import BatteryProcess from "@/components/shared/BatteryProcess";
 
 const sec = "wrap py-16 lg:py-24";
 
@@ -79,7 +80,11 @@ export default function BusinessView({ concept, b }: { concept: Concept; b: Busi
           <div className={sec}>
             <SectionTitle eyebrow="JPI Scope" title={process.title} />
             <div className="mt-10 rounded-[var(--c-radius)] bg-white p-4 lg:p-10">
-              <ZoomImage src={process.image} alt={process.title} className="mx-auto w-fit" imgClass="mx-auto w-full max-w-[820px]" />
+              {b.slug === "secondary-battery" ? (
+                <BatteryProcess />
+              ) : (
+                <ZoomImage src={process.image} alt={process.title} className="mx-auto w-fit" imgClass="mx-auto w-full max-w-[820px]" />
+              )}
             </div>
           </div>
         </section>
