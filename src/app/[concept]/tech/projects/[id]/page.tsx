@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ concept: stri
   const { concept, id } = await params;
   const p = PROJECTS.find((x) => x.id === id)!;
   return (
-    <PageShell concept={concept as Concept} section="tech" current="projects" title="주요 수행실적" visual="visual/hero-projects.jpg" lead="플랜트 구축과 공정 장비 납품 사례를 소개합니다." trail={[{ label: p.name }]}>
+    <PageShell concept={concept as Concept} section="tech" current="projects" title="주요 수행실적" visual="visual/hero-projects.jpg" lead={"플랜트 구축과 공정 장비 납품 사례를 확인하실\u00a0수\u00a0있습니다."} trail={[{ label: p.name }]}>
       <ProjectDetail concept={concept as Concept} p={p} />
     </PageShell>
   );
