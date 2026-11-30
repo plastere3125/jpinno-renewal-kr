@@ -27,10 +27,22 @@ const FLOW = [C.binder, C.active, C.conductive, C.nmp, C.cnt, C.recirc, C.slurry
 const S = "url(#bp-steel)", SD = "url(#bp-steelDark)", M = "url(#bp-motor)";
 
 type P = [number, number][];
-const d = (pts: P) => "M" + pts.map((p) => p.join(" ")).join("L");
+/** 직각 경로의 꺾이는 점을 반지름 r로 둥글게 */
+const d = (pts: P, r = 7) => {
+  let out = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x, y] = pts[i];
+    if (i === pts.length - 1) { out += `L${x} ${y}`; break; }
+    const [px, py] = pts[i - 1], [nx, ny] = pts[i + 1];
+    const l1 = Math.hypot(x - px, y - py), l2 = Math.hypot(nx - x, ny - y), k = Math.min(r, l1 / 2, l2 / 2);
+    const ax = x - ((x - px) / l1) * k, ay = y - ((y - py) / l1) * k, bx = x + ((nx - x) / l2) * k, by = y + ((ny - y) / l2) * k;
+    out += `L${ax} ${ay}Q${x} ${y} ${bx} ${by}`;
+  }
+  return out;
+};
 
 function Flow({ pts, color, dash }: { pts: P; color: string; dash?: boolean }) {
-  return <path d={d(pts)} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeDasharray={dash ? "6 5" : undefined} markerEnd={`url(#bp-ah-${color.slice(1)})`} />;
+  return <path d={d(pts)} fill="none" stroke={color} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash ? "5 4" : undefined} markerEnd={`url(#bp-ah-${color.slice(1)})`} />;
 }
 
 /** 호퍼: 상부 플랜지, 몸체 이음선, 원추부, 배출 플랜지 + 밸브 */
@@ -193,8 +205,8 @@ export default function BatteryProcess() {
         <svg viewBox="0 0 1200 730" className="block w-full min-w-[720px]" role="img" aria-label="Secondary battery mixing process: binder, active material and conductive additive are weighed and mixed into slurry in the PD Mixer, then transferred via Slurry S/T to Coater B/T" style={{ fontFamily: "inherit" }}>
           <defs>
             {FLOW.map((c) => (
-              <marker key={c} id={"bp-ah-" + c.slice(1)} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0L10 5L0 10z" fill={c} />
+              <marker key={c} id={"bp-ah-" + c.slice(1)} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+                <path d="M1 1.2L9.2 5L1 8.8L2.6 5z" fill={c} />
               </marker>
             ))}
             <linearGradient id="bp-steel" x1="0" x2="1">
@@ -235,15 +247,15 @@ export default function BatteryProcess() {
 
           {/* 흐름선 — 끝점은 설비 외곽(투입구)에 정확히 맞춤 */}
           <Flow pts={[[506, 336], [506, 366], [706, 366], [706, 86], [745, 86], [745, 106]]} color={C.active} />
-          {[556, 606, 656].map((x) => <path key={x} d={`M${x} 336V366`} stroke={C.active} strokeWidth={2} />)}
+          {[556, 606, 656].map((x) => <path key={x} d={`M${x} 336V366`} stroke={C.active} strokeWidth={1.7} />)}
           <Flow pts={[[745, 186], [745, 258]]} color={C.active} />
           <Flow pts={[[745, 338], [745, 454]]} color={C.active} />
           <Flow pts={[[850, 336], [850, 366], [885, 366], [885, 80], [935, 80], [935, 98]]} color={C.conductive} />
           <Flow pts={[[1130, 336], [1130, 366], [1085, 366], [1085, 80], [1035, 80], [1035, 98]]} color={C.conductive} />
-          <path d="M935 208V228H1035V208" stroke={C.conductive} strokeWidth={2} fill="none" />
+          <path d="M935 208V228H1035V208" stroke={C.conductive} strokeWidth={1.7} fill="none" strokeLinejoin="round" />
           <Flow pts={[[985, 228], [985, 258]]} color={C.conductive} />
           <Flow pts={[[985, 338], [985, 414], [770, 414], [770, 454]]} color={C.conductive} />
-          <Flow pts={[[175, 586], [175, 626], [252, 626], [252, 412], [705, 412], [705, 454]]} color={C.nmp} dash />
+          <Flow pts={[[175, 586], [175, 626], [252, 626], [252, 412], [720, 412], [720, 454]]} color={C.nmp} dash />
           <Flow pts={[[252, 458], [364, 458], [364, 490]]} color={C.nmp} dash />
           <Flow pts={[[300, 318], [300, 476]]} color={C.binder} />
           <Flow pts={[[300, 556], [300, 659], [370, 659]]} color={C.binder} />
