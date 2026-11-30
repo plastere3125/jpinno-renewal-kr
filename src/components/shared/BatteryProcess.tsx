@@ -72,29 +72,38 @@ function Tank({ cx, y, label, w = 74, h = 100 }: { cx: number; y: number; label:
   );
 }
 
-/** Binder Mixer: 상부 모터 3대(감속기 포함), 재킷 반응기, 중앙 앵커 + 좌우 디스퍼 임펠러, 배플, 하부 배출 */
+/** Binder Mixer(원본 구조): 상부 모터 3대 + 연결부, 경판, 외통(밝은 쉘) 안 내통(어두운 면) + 재킷선(U),
+ *  중앙축(굵게)·좌우 교반축, 좌우 축 하단 디스퍼 임펠러, 하부 배출 노즐 */
 function BinderMixer({ cx, y }: { cx: number; y: number }) {
-  const w = 76, x = cx - w / 2, top = y + 30, bot = y + 118;
+  const w = 80, x = cx - w / 2, top = y + 36, bot = y + 124;
   const motor = (mx: number, big: boolean) => (
     <g key={mx}>
-      <rect x={mx - (big ? 8 : 6)} y={y + (big ? 0 : 6)} width={big ? 16 : 12} height={big ? 15 : 11} rx={2} fill={M} stroke="none" />
-      {[3, 6, 9].map((o) => <path key={o} d={`M${mx - (big ? 6 : 4)} ${y + (big ? 0 : 6) + o + 1}h${big ? 12 : 8}`} stroke="#fff" strokeOpacity={0.35} strokeWidth={0.8} />)}
-      <rect x={mx - 5} y={y + 15} width={10} height={8} fill="#c8ced8" stroke={C.stroke} strokeWidth={0.8} />
+      <rect x={mx - (big ? 8 : 7)} y={y + (big ? 0 : 5)} width={big ? 16 : 14} height={big ? 16 : 12} rx={2} fill={M} stroke="none" />
+      {[4, 7, 10].map((o) => <path key={o} d={`M${mx - (big ? 6 : 5)} ${y + (big ? 0 : 5) + o}h${big ? 12 : 10}`} stroke="#fff" strokeOpacity={0.35} strokeWidth={0.8} />)}
+      <rect x={mx - 5} y={y + 16} width={10} height={10} fill="#d3d8e0" stroke={C.stroke} strokeWidth={0.8} />
     </g>
   );
   return (
     <g stroke={C.stroke} strokeWidth={1.1}>
-      {[cx - 22, cx, cx + 22].map((mx, i) => motor(mx, i === 1))}
-      <path d={`M${x} ${top + 8}Q${cx} ${top - 14} ${x + w} ${top + 8}V${bot - 10}Q${cx} ${bot + 16} ${x} ${bot - 10}z`} fill={S} />
-      <rect x={x - 3} y={top + 6} width={w + 6} height={5} rx={1} fill="#d3d8e0" />
-      <path d={`M${x + 7} ${top + 14}H${x + w - 7}V${bot - 14}Q${cx} ${bot + 6} ${x + 7} ${bot - 14}z`} fill={SD} />
-      <path d={`M${x + 11} ${top + 20}V${bot - 22}M${x + w - 11} ${top + 20}V${bot - 22}`} strokeWidth={2.2} stroke="#e6eaf0" />
-      <path d={`M${cx} ${y + 23}V${bot - 6}M${cx - 22} ${y + 23}V${bot - 22}M${cx + 22} ${y + 23}V${bot - 22}`} stroke="#fff" strokeWidth={2.4} />
-      <path d={`M${cx - 26} ${bot - 30}Q${cx - 26} ${bot - 8} ${cx} ${bot - 6}Q${cx + 26} ${bot - 8} ${cx + 26} ${bot - 30}`} fill="none" stroke="#fff" strokeWidth={2.4} />
-      {[cx - 22, cx + 22].map((sx) => (
-        <g key={sx} stroke="#fff" strokeWidth={1.8} fill="none">
-          <path d={`M${sx - 9} ${bot - 22}l3 -5 3 5 3 -5 3 5 3 -5 3 5`} />
-          <path d={`M${sx - 9} ${bot - 22}h18`} />
+      {[cx - 24, cx, cx + 24].map((mx, i) => motor(mx, i === 1))}
+      {/* 경판 */}
+      <path d={`M${x} ${top}Q${cx} ${top - 26} ${x + w} ${top}z`} fill={S} />
+      <rect x={x - 3} y={top - 2} width={w + 6} height={5} rx={1} fill="#d3d8e0" />
+      {/* 외통 */}
+      <path d={`M${x} ${top + 3}H${x + w}V${bot - 12}Q${cx} ${bot + 14} ${x} ${bot - 12}z`} fill={S} />
+      {/* 내통 */}
+      <path d={`M${x + 5} ${top + 3}H${x + w - 5}V${bot - 14}Q${cx} ${bot + 8} ${x + 5} ${bot - 14}z`} fill={SD} />
+      {/* 재킷선(U) */}
+      <path d={`M${x + 11} ${top + 26}V${bot - 18}Q${cx} ${bot} ${x + w - 11} ${bot - 18}V${top + 26}`} fill="none" stroke="#e8ecf1" strokeWidth={2.4} />
+      {/* 교반축 */}
+      <path d={`M${cx} ${y + 26}V${bot - 8}`} stroke="#f4f6f9" strokeWidth={4} />
+      <path d={`M${cx - 18} ${y + 26}V${bot - 26}M${cx + 18} ${y + 26}V${bot - 26}`} stroke="#f4f6f9" strokeWidth={2.2} />
+      {/* 디스퍼 임펠러 */}
+      {[cx - 18, cx + 18].map((sx) => (
+        <g key={sx} stroke="#fff" strokeWidth={1.6} fill="none">
+          <path d={`M${sx - 9} ${bot - 26}h18`} />
+          <path d={`M${sx - 9} ${bot - 26}l2 -4 2 4 2 -4 2 4 2 -4 2 4 2 -4 2 4`} />
+          <path d={`M${sx - 9} ${bot - 26}l2 4 2 -4 2 4 2 -4 2 4 2 -4 2 4 2 -4`} />
         </g>
       ))}
       <rect x={cx - 4} y={bot + 1} width={8} height={7} fill={S} />
@@ -102,33 +111,42 @@ function BinderMixer({ cx, y }: { cx: number; y: number }) {
   );
 }
 
-/** PD Mixer(유성 분산 믹서): 상부 크로스헤드, 좌우 기둥, 기어 하우징, 분산기 3축, 트윈 블레이드 용기, 베이스 */
+/** PD Mixer(원본 구조): 상단 명판, 좌우 기둥, 상부 하우징 1(원형 커버) + 하우징 2(원형 커버, 내부 분산기 3축),
+ *  중간 판, 용기(왼쪽 리본 블레이드·오른쪽 X 블레이드), 용기 받침 판, 하부 베이스 */
 function PDMixer({ x, y }: { x: number; y: number }) {
-  const W = 120;
-  const blade = (a: number) => `M${x + a} ${y + 88}C${x + a} ${y + 108} ${x + a + 20} ${y + 108} ${x + a + 20} ${y + 122}M${x + a + 20} ${y + 88}C${x + a + 20} ${y + 108} ${x + a} ${y + 108} ${x + a} ${y + 122}`;
+  const W = 120, ix = x + 27, iw = 66;
   return (
     <g stroke={C.stroke} strokeWidth={1.1}>
-      <rect x={x} y={y} width={W} height={24} rx={3} fill="#fff" />
-      <text x={x + W / 2} y={y + 16.5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.scope} stroke="none">PD Mixer</text>
-      {[x + 6, x + W - 20].map((cxp) => (
+      <rect x={x} y={y} width={W} height={26} rx={3} fill="#fff" />
+      <text x={x + W / 2} y={y + 17.5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.scope} stroke="none">PD Mixer</text>
+      {/* 기둥 */}
+      {[x + 4, x + W - 21].map((cxp) => (
         <g key={cxp}>
-          <rect x={cxp} y={y + 24} width={14} height={112} fill={S} />
-          {[40, 70, 100].map((o) => <circle key={o} cx={cxp + 7} cy={y + o} r={1.4} fill={C.stroke} stroke="none" />)}
+          <rect x={cxp} y={y + 26} width={17} height={136} fill={S} />
+          {[44, 80, 116].map((o) => <circle key={o} cx={cxp + 8.5} cy={y + o} r={1.4} fill={C.stroke} stroke="none" />)}
         </g>
       ))}
-      <rect x={x + 26} y={y + 30} width={W - 52} height={34} rx={2} fill={S} />
-      <circle cx={x + W / 2} cy={y + 41} r={6} fill="#d3d8e0" />
-      <circle cx={x + W / 2} cy={y + 41} r={2} fill={C.stroke} stroke="none" />
-      <rect x={x + 26} y={y + 64} width={W - 52} height={4} fill="#d3d8e0" />
-      <g fill={SD}>
-        <path d={`M${x + 42} ${y + 68}l-6 14h6l6 -14z`} />
-        <rect x={x + W / 2 - 3.5} y={y + 68} width={7} height={15} rx={2} />
-        <path d={`M${x + W - 42} ${y + 68}l6 14h-6l-6 -14z`} />
+      {/* 하우징 1 */}
+      <rect x={ix} y={y + 30} width={iw} height={18} fill={S} />
+      <circle cx={ix + iw / 2} cy={y + 39} r={5} fill="#d3d8e0" />
+      {/* 하우징 2 + 분산기 */}
+      <rect x={ix} y={y + 48} width={iw} height={36} fill={S} />
+      <circle cx={ix + iw / 2} cy={y + 56} r={5} fill="#d3d8e0" />
+      <path d={`M${ix - 2} ${y + 64}h${iw + 4}`} fill="none" />
+      <g fill="#dfe3e9">
+        <path d={`M${ix + 14} ${y + 67}l-5 13 5 2 5 -13z`} />
+        <rect x={ix + iw / 2 - 3} y={y + 67} width={6} height={14} rx={2} />
+        <path d={`M${ix + iw - 14} ${y + 67}l5 13 -5 2 -5 -13z`} />
       </g>
-      <rect x={x + 22} y={y + 84} width={W - 44} height={42} rx={3} fill={SD} />
-      <path d={blade(32) + blade(68)} stroke="#fff" strokeWidth={2.6} fill="none" />
-      <rect x={x + 18} y={y + 126} width={W - 36} height={6} rx={1} fill="#d3d8e0" />
-      <rect x={x - 4} y={y + 136} width={W + 8} height={8} rx={2} fill="#d3d8e0" />
+      <rect x={ix - 2} y={y + 84} width={iw + 4} height={4} fill="#d3d8e0" />
+      {/* 용기 + 블레이드 */}
+      <rect x={ix + 2} y={y + 88} width={iw - 4} height={38} fill={SD} />
+      <path d={`M${ix + 10} ${y + 122}C${ix + 8} ${y + 100} ${ix + 18} ${y + 92} ${ix + 22} ${y + 92}C${ix + 26} ${y + 92} ${ix + 34} ${y + 100} ${ix + 30} ${y + 122}M${ix + 16} ${y + 122}C${ix + 15} ${y + 106} ${ix + 20} ${y + 98} ${ix + 22} ${y + 98}C${ix + 24} ${y + 98} ${ix + 29} ${y + 106} ${ix + 24} ${y + 122}`} fill="none" stroke="#fff" strokeWidth={2.2} />
+      <path d={`M${ix + 38} ${y + 93}C${ix + 46} ${y + 104} ${ix + 52} ${y + 112} ${ix + 58} ${y + 122}M${ix + 58} ${y + 93}C${ix + 50} ${y + 104} ${ix + 44} ${y + 112} ${ix + 38} ${y + 122}`} fill="none" stroke="#fff" strokeWidth={2.6} />
+      <path d={`M${ix + 48} ${y + 90}V${y + 124}`} stroke="#fff" strokeWidth={1.4} />
+      <rect x={x + 21} y={y + 126} width={W - 42} height={5} fill="#d3d8e0" />
+      {/* 베이스 */}
+      <rect x={x} y={y + 162} width={W} height={7} rx={1.5} fill="#d3d8e0" />
     </g>
   );
 }
@@ -211,31 +229,31 @@ export default function BatteryProcess() {
             </g>
           ))}
 
-          {([[344, 426, 124, 196], [650, 428, 150, 224], [836, 440, 128, 196]] as const).map(([x, y, w, h], i) => (
+          {([[340, 424, 132, 200], [650, 428, 150, 224], [836, 440, 128, 196]] as const).map(([x, y, w, h], i) => (
             <rect key={i} x={x} y={y} width={w} height={h} rx={6} fill={C.scopeFill} stroke={C.scope} strokeWidth={1.3} strokeDasharray="5 4" />
           ))}
 
-          {/* 흐름선 */}
-          <Flow pts={[[506, 336], [506, 366], [706, 366], [706, 86], [745, 86], [745, 104]]} color={C.active} />
+          {/* 흐름선 — 끝점은 설비 외곽(투입구)에 정확히 맞춤 */}
+          <Flow pts={[[506, 336], [506, 366], [706, 366], [706, 86], [745, 86], [745, 106]]} color={C.active} />
           {[556, 606, 656].map((x) => <path key={x} d={`M${x} 336V366`} stroke={C.active} strokeWidth={2} />)}
-          <Flow pts={[[745, 186], [745, 254]]} color={C.active} />
-          <Flow pts={[[745, 338], [745, 456]]} color={C.active} />
-          <Flow pts={[[850, 336], [850, 366], [885, 366], [885, 80], [935, 80], [935, 96]]} color={C.conductive} />
-          <Flow pts={[[1130, 336], [1130, 366], [1085, 366], [1085, 80], [1035, 80], [1035, 96]]} color={C.conductive} />
+          <Flow pts={[[745, 186], [745, 258]]} color={C.active} />
+          <Flow pts={[[745, 338], [745, 454]]} color={C.active} />
+          <Flow pts={[[850, 336], [850, 366], [885, 366], [885, 80], [935, 80], [935, 98]]} color={C.conductive} />
+          <Flow pts={[[1130, 336], [1130, 366], [1085, 366], [1085, 80], [1035, 80], [1035, 98]]} color={C.conductive} />
           <path d="M935 208V228H1035V208" stroke={C.conductive} strokeWidth={2} fill="none" />
-          <Flow pts={[[985, 228], [985, 254]]} color={C.conductive} />
-          <Flow pts={[[985, 338], [985, 414], [778, 414], [778, 456]]} color={C.conductive} />
-          <Flow pts={[[175, 596], [175, 626], [255, 626], [255, 420], [690, 420], [690, 456]]} color={C.nmp} dash />
-          <Flow pts={[[255, 452], [358, 452], [358, 494]]} color={C.nmp} dash />
-          <Flow pts={[[300, 316], [300, 474]]} color={C.binder} />
-          <Flow pts={[[300, 556], [300, 658], [372, 658]]} color={C.binder} />
-          <Flow pts={[[416, 590], [416, 612], [520, 612], [520, 438], [560, 438], [560, 450]]} color={C.binder} />
-          <Flow pts={[[560, 560], [560, 576], [632, 576], [632, 488], [652, 488]]} color={C.binder} />
-          <Flow pts={[[398, 590], [398, 638]]} color={C.recirc} />
-          <Flow pts={[[444, 658], [458, 658], [458, 470], [452, 470], [452, 494]]} color={C.recirc} />
-          <Flow pts={[[560, 708], [560, 716], [642, 716], [642, 512], [652, 512]]} color={C.cnt} />
-          <Flow pts={[[790, 560], [818, 560], [818, 434], [900, 434], [900, 462]]} color={C.slurry} />
-          <Flow pts={[[900, 590], [900, 642], [1000, 642], [1000, 446], [1080, 446], [1080, 466]]} color={C.slurry} />
+          <Flow pts={[[985, 228], [985, 258]]} color={C.conductive} />
+          <Flow pts={[[985, 338], [985, 414], [770, 414], [770, 454]]} color={C.conductive} />
+          <Flow pts={[[175, 586], [175, 626], [252, 626], [252, 412], [705, 412], [705, 454]]} color={C.nmp} dash />
+          <Flow pts={[[252, 458], [364, 458], [364, 490]]} color={C.nmp} dash />
+          <Flow pts={[[300, 318], [300, 476]]} color={C.binder} />
+          <Flow pts={[[300, 556], [300, 659], [370, 659]]} color={C.binder} />
+          <Flow pts={[[410, 592], [410, 606], [520, 606], [520, 436], [560, 436], [560, 448]]} color={C.binder} />
+          <Flow pts={[[401, 592], [401, 644]]} color={C.recirc} />
+          <Flow pts={[[442, 659], [462, 659], [462, 458], [448, 458], [448, 490]]} color={C.recirc} />
+          <Flow pts={[[560, 558], [560, 578], [634, 578], [634, 492], [667, 492]]} color={C.binder} />
+          <Flow pts={[[560, 700], [560, 716], [644, 716], [644, 518], [667, 518]]} color={C.cnt} />
+          <Flow pts={[[787, 560], [818, 560], [818, 434], [900, 434], [900, 462]]} color={C.slurry} />
+          <Flow pts={[[900, 572], [900, 642], [1000, 642], [1000, 446], [1080, 446], [1080, 466]]} color={C.slurry} />
 
           {/* 설비: Powder Room */}
           <Label x={300} y={222} t="Binder Input" />
@@ -259,9 +277,9 @@ export default function BatteryProcess() {
           <Tank cx={175} y={480} label={"NMP\nS/T"} w={72} h={104} />
           <Hopper cx={300} y={480} w={48} />
           <Label x={300} y={684} t="Binder Measuring" />
-          <Label x={406} y={446} t="Binder Mixer" size={12.5} weight={700} color={C.scope} />
-          <BinderMixer cx={406} y={460} />
-          <SoluMix x={374} y={645} />
+          <Label x={406} y={444} t="Binder Mixer" size={12.5} weight={700} color={C.scope} />
+          <BinderMixer cx={406} y={458} />
+          <SoluMix x={372} y={646} />
           <Label x={412} y={692} t="Solu Mix" />
           <Tank cx={560} y={456} label={"Binder\nS/T"} />
           <Tank cx={560} y={598} label={"CNT\nS/T"} />
