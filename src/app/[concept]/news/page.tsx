@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "홍보센터" };
 export default async function Page({ params }: { params: Promise<{ concept: string }> }) {
   const { concept } = await params;
   return (
-    <PageShell concept={concept as Concept} section="news" title="홍보센터" lead="새소식⁠·⁠뉴스레터와 공식 채널의 영상⁠·⁠블로그를 한곳에서 확인하실 수 있습니다.">
+    <PageShell concept={concept as Concept} section="news" title="홍보센터" visual="visual/hero-press.jpg" lead={"JP이노베이션의 새소식과 장비 이야기를\n뉴스레터, 영상, 블로그로 만나보세요."}>
       <NewsIndex concept={concept as Concept} />
     </PageShell>
   );
