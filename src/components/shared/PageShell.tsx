@@ -45,10 +45,12 @@ type Props = {
   visual?: string;
   /** 장비 누끼 사진처럼 잘리면 안 되는 이미지: 밝은 배경 위에 전체가 보이게 */
   visualFit?: "contain";
+  /** 대표 사진 바로 아래에 붙는 요소(홍보센터: 공식 채널 아이콘) */
+  visualBelow?: React.ReactNode;
   children: React.ReactNode;
 };
 
-export default function PageShell({ concept, section, current, title, trail = [], lead, visual, visualFit, children }: Props) {
+export default function PageShell({ concept, section, current, title, trail = [], lead, visual, visualFit, visualBelow, children }: Props) {
   const menu = NAV.find((m) => m.key === section);
   const tabs = menu?.children && menu.children.length > 1 ? menu.children : [];
   const crumbs = [
@@ -167,6 +169,7 @@ export default function PageShell({ concept, section, current, title, trail = []
           <div className="wrap pb-14 lg:pb-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img(visual)} alt="" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:max-h-[760px]" data-reveal style={{ ["--d" as string]: "160ms" }} />
+            {visualBelow && <div className="mt-6 flex justify-center lg:mt-8">{visualBelow}</div>}
           </div>
         )}
       </section>

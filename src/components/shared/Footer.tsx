@@ -16,26 +16,7 @@ export default function Footer({ concept }: { concept: Concept }) {
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="max-w-[420px]">
             <Logo variant={dark ? "white" : "color"} className="h-8 w-auto" />
-            <ul className="mt-8 flex gap-2.5" aria-label="공식 채널">
-              {CHANNELS.map((ch) => (
-                <li key={ch.key}>
-                  <a
-                    href={ch.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={ch.label}
-                    className={`group inline-flex size-11 items-center justify-center rounded-full border transition-colors duration-200 ${
-                      dark
-                        ? "border-white/20 text-white/80 [--channel-ink:var(--color-deep)] hover:border-white hover:bg-white hover:text-deep"
-                        : "border-line bg-white text-ink/75 [--channel-ink:#fff] hover:border-navy hover:bg-navy hover:text-white hover:[--channel-ink:var(--color-navy)]"
-                    }`}
-                  >
-                    <ChannelIcon k={ch.key} />
-                    <span className="sr-only">{ch.label} (새 창)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <ChannelIcons concept={concept} className="mt-8" />
           </div>
           <nav aria-label="푸터 메뉴" className="hidden lg:block">
             <ul className="grid grid-cols-6 gap-8">
@@ -90,5 +71,32 @@ export default function Footer({ concept }: { concept: Concept }) {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** 공식 채널 아이콘(44px 원형) — 푸터와 홍보센터 대표 사진 아래에서 같이 씀 */
+export function ChannelIcons({ concept, className = "" }: { concept: Concept; className?: string }) {
+  const dark = concept === "concept-b";
+  return (
+    <ul className={`flex gap-2.5 ${className}`} aria-label="JP이노베이션 공식 채널">
+      {CHANNELS.map((ch) => (
+        <li key={ch.key}>
+          <a
+            href={ch.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={ch.label}
+            className={`group inline-flex size-11 items-center justify-center rounded-full border transition-colors duration-200 ${
+              dark
+                ? "border-white/20 text-white/80 [--channel-ink:var(--color-deep)] hover:border-white hover:bg-white hover:text-deep"
+                : "border-line bg-white text-ink/75 [--channel-ink:#fff] hover:border-navy hover:bg-navy hover:text-white hover:[--channel-ink:var(--color-navy)]"
+            }`}
+          >
+            <ChannelIcon k={ch.key} />
+            <span className="sr-only">{ch.label} (새 창)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

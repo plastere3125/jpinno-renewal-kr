@@ -55,14 +55,6 @@ export function NewsIndex({ concept }: { concept: Concept }) {
       <section className={sec}>
         <NewsList concept={concept} />
       </section>
-      <section className="bg-[var(--c-alt)]">
-        <div className="wrap py-14 lg:py-16">
-          <SectionTitle eyebrow="Official Channels" title="JP이노베이션 공식 채널" />
-          <div className="mt-8">
-            <Channels concept={concept} />
-          </div>
-        </div>
-      </section>
     </>
   );
 }
