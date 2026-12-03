@@ -22,7 +22,7 @@ const C = {
   feed: "#8b90a0", // 원본 회색 가는 선(원료투입)
 };
 const FLOW = [C.solvent, C.transfer, C.vapor, C.pump, C.feed];
-const S = "url(#cp-steel)", SD = "url(#cp-steelDark)", M = "url(#cp-motor)";
+const S = "url(#cp-steel)", M = "url(#cp-motor)";
 
 type P = [number, number][];
 const d = (pts: P, r = 9) => {
