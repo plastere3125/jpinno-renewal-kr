@@ -162,6 +162,13 @@ export default function PageShell({ concept, section, current, title, trail = []
             </p>
           )}
         </div>
+        {/* IPS처럼 제목 바로 아래 넓은 대표 사진 1장 — 페이지별 사진이 지정된 곳만(장비 누끼는 본문 카드로 보여 줌) */}
+        {visual && visualFit !== "contain" && (
+          <div className="wrap pb-14 lg:pb-20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img(visual)} alt="" className="h-[220px] w-full object-cover sm:h-[300px] lg:h-[clamp(320px,30vw,460px)]" data-reveal style={{ ["--d" as string]: "160ms" }} />
+          </div>
+        )}
       </section>
       <main id="main">{children}</main>
     </>
