@@ -166,7 +166,7 @@ export default function PageShell({ concept, section, current, title, trail = []
         {visual && visualFit !== "contain" && (
           <div className="wrap pb-14 lg:pb-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(visual)} alt="" className="h-[220px] w-full object-cover sm:h-[300px] lg:h-[clamp(320px,30vw,460px)]" data-reveal style={{ ["--d" as string]: "160ms" }} />
+            <img src={img(visual)} alt="" className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:max-h-[760px]" data-reveal style={{ ["--d" as string]: "160ms" }} />
           </div>
         )}
       </section>
