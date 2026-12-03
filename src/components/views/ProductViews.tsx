@@ -13,11 +13,11 @@ export function CategoryView({ concept, c }: { concept: Concept; c: ProductCateg
     <>
       <section className={sec}>
         {/* 카테고리 소개 문구는 상단 파란 패널로 이동(2026-11-23 클라이언트 요청) */}
-        <div className="border-b border-line pb-8">
+        <div className="dup-title border-b border-line pb-8">
           <p className="sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--c-eyebrow)]">{c.nameEn}</p>
           <h2 className="mt-2 text-[26px] font-semibold text-[var(--c-heading)] lg:text-[32px]">{c.name}</h2>
         </div>
-        <p className="mt-6 text-[14px] text-muted">
+        <p className="dup-next mt-6 text-[14px] text-muted">
           제품 <strong className="text-ink">{list.length}</strong>종
         </p>
         <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

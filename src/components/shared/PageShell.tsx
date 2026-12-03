@@ -3,6 +3,7 @@ import { NAV } from "@/content/ko/common";
 import { homeUrl, href, img, type Concept } from "@/lib/site";
 import { ChevronRight } from "./Icons";
 import Lines from "./Lines";
+import LocationBarA from "@/components/a/LocationBarA";
 
 const SECTION_EN: Record<string, string> = {
   company: "Company",
@@ -142,53 +143,35 @@ export default function PageShell({ concept, section, current, title, trail = []
     );
   }
 
+  // A안(2026-12-03): IPS 세부 페이지 방식 — 배너 없이 위치 표시줄(고정) + 가운데 제목·설명 한 줄, 본문이 첫 화면에서 바로 시작
   return (
     <>
+      <LocationBarA section={section} current={current} />
       <section className="bg-white">
-        <div className="wrap pt-8 lg:pt-10">
-          {renderCrumbs()}
-          {/* 카탈로그(260323) 제품·사업 페이지의 파란 세로 패널 + 큰 흰 제목을 웹 상단에 적용. 사진은 원색 그대로 */}
-          <div className="mt-6 grid overflow-hidden rounded-[6px] lg:mt-8 lg:min-h-[440px] lg:grid-cols-[minmax(340px,36%)_1fr]">
-            <div className="relative flex flex-col justify-between gap-10 bg-brand p-7 text-white sm:p-10 lg:p-12">
-              <h1 className="text-[38px] font-bold leading-[1.15] tracking-[-0.04em] [word-break:keep-all] lg:text-[54px]" data-reveal>
-                {title}
-              </h1>
-              {slogan && (
-                <p className="max-w-[420px] text-[15.5px] leading-relaxed text-white/90 [word-break:keep-all] lg:text-[17px]" data-reveal style={{ ["--d" as string]: "120ms" }}>
-                  {visualFit === "contain"
-                    ? slogan.split("\n").map((t, i) => (
-                        <span key={i} className={i ? "mt-2 block" : "block"}>
-                          {t}
-                        </span>
-                      ))
-                    : <Lines text={slogan} />}
-                </p>
-              )}
-            </div>
-            {visualFit === "contain" ? (
-              <div className="relative aspect-[16/10] bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#eef1f6_75%)] lg:aspect-auto">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(v)} alt="" className="absolute inset-0 m-auto max-h-[80%] max-w-[80%] object-contain" />
-              </div>
-            ) : (
-              <div className="relative aspect-[16/9] bg-mist lg:aspect-auto">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(v)} alt="" className="absolute inset-0 size-full object-cover" />
-              </div>
-            )}
-          </div>
+        <div className="wrap pb-12 pt-14 text-center lg:pb-16 lg:pt-20">
+          <h1 className="text-[32px] font-bold leading-[1.2] tracking-[-0.035em] text-ink [word-break:keep-all] lg:text-[46px]" data-reveal>
+            {title}
+          </h1>
+          {slogan && (
+            <p className="mx-auto mt-4 max-w-[760px] text-[16px] leading-[1.75] text-muted [word-break:keep-all] lg:mt-5 lg:text-[19px]" data-reveal style={{ ["--d" as string]: "100ms" }}>
+              {slogan.split("\n").map((t, i) => (
+                <span key={i} className="block">
+                  {t}
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </section>
-      {renderTabs()}
       <main id="main">{children}</main>
     </>
   );
 }
 
 /** 섹션 제목 (시안별 톤은 data-concept 토큰으로) */
-export function SectionTitle({ eyebrow, title, desc, center }: { eyebrow?: string; title: string; desc?: string; center?: boolean }) {
+export function SectionTitle({ eyebrow, title, desc, center, dup }: { eyebrow?: string; title: string; desc?: string; center?: boolean; /** 페이지 제목과 같은 제목: A안은 숨김 */ dup?: boolean }) {
   return (
-    <div className={center ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"}>
+    <div className={`${dup ? "dup-title " : ""}${center ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"}`}>
       {eyebrow && <p className="eyebrow sub-eyebrow">{eyebrow}</p>}
       <h2 className="mt-3 text-[24px] font-semibold leading-snug tracking-[-0.03em] text-[var(--c-heading)] lg:text-[32px]">{title}</h2>
       {desc && <p className="t-lead mt-4">{desc}</p>}

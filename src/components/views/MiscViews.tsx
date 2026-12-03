@@ -169,8 +169,8 @@ export function Inquiry() {
     <section className={sec}>
       <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-20">
         <aside>
-          <SectionTitle eyebrow="Inquiry" title="사업⁠·⁠제품 문의" desc="엔지니어링⁠·⁠장비⁠·⁠건설 관련 문의를 남겨 주세요." />
-          <ul className="mt-8 space-y-3 text-[15px]">
+          <SectionTitle eyebrow="Inquiry" title="사업⁠·⁠제품 문의" desc="엔지니어링⁠·⁠장비⁠·⁠건설 관련 문의를 남겨 주세요." dup />
+          <ul className="dup-next mt-8 space-y-3 text-[15px]">
             <li className="flex items-center gap-3">
               <PhoneIcon className="size-5 text-sky-600" />
               <a href={`tel:${COMPANY.sites[0].tel}`} className="hover:text-navy">
@@ -202,8 +202,8 @@ export function Contact({ concept }: { concept: Concept }) {
   return (
     <>
       <section className={sec}>
-        <SectionTitle eyebrow="Contact" title="담당 연락처" desc="사업장별 대표 연락처입니다." />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <SectionTitle eyebrow="Contact" title="담당 연락처" desc="사업장별 대표 연락처입니다." dup />
+        <div className="dup-next mt-10 grid gap-5 md:grid-cols-2">
           {COMPANY.sites.map((s) => (
             <article key={s.key} className={`rounded-[var(--c-radius)] p-7 lg:p-10 ${dark ? "bg-deep text-white" : "border border-line bg-white"}`}>
               <p className={`sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] ${dark ? "text-sky" : "text-sky-600"}`}>{s.key === "hq" ? "Head Office" : "R&D Center"}</p>

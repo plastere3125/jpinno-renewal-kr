@@ -44,7 +44,7 @@ export function Projects({ concept }: { concept: Concept }) {
     <>
       <section className={sec}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <SectionTitle eyebrow="Projects" title="주요 수행실적" />
+          <SectionTitle eyebrow="Projects" title="주요 수행실적" dup />
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] text-muted lg:justify-end">
             {RECORD_TABS.map((t) => (
               <li key={t.key}>

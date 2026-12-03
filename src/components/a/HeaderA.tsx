@@ -37,7 +37,7 @@ export default function HeaderA() {
 
   return (
     <>
-    <header className={`top-0 z-50 border-b transition-colors duration-300 ${home ? "fixed inset-x-0" : "sticky"} ${overlay ? "border-transparent bg-transparent" : plain && atTop && !mega ? "border-transparent bg-white" : "border-line bg-white"}`}>
+    <header className={`top-0 z-50 border-b transition-colors duration-300 ${home ? "fixed inset-x-0" : "relative"} ${overlay ? "border-transparent bg-transparent" : plain && atTop && !mega ? "border-transparent bg-white" : "border-line bg-white"}`}>
       <div
         ref={navRef}
         onMouseLeave={() => setMega(false)}
@@ -48,11 +48,11 @@ export default function HeaderA() {
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           {homeUrl(C) ? (
             <a href={homeUrl(C)} className="shrink-0" aria-label="JP이노베이션 홈">
-              {overlay ? <Logo variant="white" className="h-8 w-auto lg:h-9" /> : <Logo className="h-8 w-auto lg:h-9" />}
+              {overlay ? <Logo variant="white" className="h-8 w-auto lg:h-[52px]" /> : <Logo className="h-8 w-auto lg:h-[52px]" />}
             </a>
           ) : (
             <Link href={href(C)} className="shrink-0" aria-label="JP이노베이션 홈">
-              {overlay ? <Logo variant="white" className="h-8 w-auto lg:h-9" /> : <Logo className="h-8 w-auto lg:h-9" />}
+              {overlay ? <Logo variant="white" className="h-8 w-auto lg:h-[52px]" /> : <Logo className="h-8 w-auto lg:h-[52px]" />}
             </Link>
           )}
 
@@ -67,8 +67,8 @@ export default function HeaderA() {
                       onMouseEnter={() => setMega(true)}
                       onFocus={() => setMega(true)}
                       aria-current={active ? "true" : undefined}
-                      className={`relative flex h-full w-[104px] items-center justify-center text-[15.5px] font-medium tracking-[-0.01em] transition-colors xl:w-[128px] ${
-                        overlay ? "text-white/90 hover:text-white" : active ? "text-ink hover:text-navy" : "text-ink/70 hover:text-navy"
+                      className={`relative flex h-full w-[104px] items-center justify-center text-[17px] font-bold tracking-[-0.01em] xl:text-[18px] transition-colors xl:w-[128px] ${
+                        overlay ? "text-white/90 hover:text-white" : active ? "text-navy" : "text-ink hover:text-navy"
                       }`}
                     >
                       {m.label}
@@ -83,7 +83,7 @@ export default function HeaderA() {
           <div className="flex items-center gap-2">
             <Link
               href={href(C, "support/inquiry")}
-              className={`hidden h-10 items-center whitespace-nowrap rounded-[2px] border px-4 text-[13.5px] font-medium transition-colors lg:inline-flex ${overlay ? "border-white/40 text-white hover:border-white" : "border-ink/15 text-ink hover:border-ink"}`}
+              className={`hidden h-11 items-center whitespace-nowrap rounded-full border px-5 text-[15px] font-semibold transition-colors lg:inline-flex ${overlay ? "border-white/50 text-white hover:border-white" : "border-navy bg-navy text-white hover:bg-navy-700"}`}
             >
               사업⁠·⁠제품 문의
             </Link>

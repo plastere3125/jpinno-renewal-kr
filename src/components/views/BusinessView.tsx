@@ -27,9 +27,9 @@ export default function BusinessView({ concept, b }: { concept: Concept; b: Busi
       <section className={sec}>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 min-[1400px]:grid-cols-[1fr_1.55fr]!">
           <div>
-            <p className="sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--c-eyebrow)]">{b.nameEn}</p>
-            <h2 className="mt-2 text-[26px] font-semibold leading-snug tracking-[-0.02em] text-[var(--c-heading)] lg:text-[34px]">{b.name}</h2>
-            <ul className="mt-6 space-y-2.5 border-l-2 border-sky pl-5 text-[15.5px] leading-relaxed text-ink">
+            <p className="dup-title sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--c-eyebrow)]">{b.nameEn}</p>
+            <h2 className="dup-title mt-2 text-[26px] font-semibold leading-snug tracking-[-0.02em] text-[var(--c-heading)] lg:text-[34px]">{b.name}</h2>
+            <ul className="dup-next mt-6 space-y-2.5 border-l-2 border-sky pl-5 text-[15.5px] leading-relaxed text-ink">
               {b.summary.map((s) => (
                 <li key={s}>{s}</li>
               ))}

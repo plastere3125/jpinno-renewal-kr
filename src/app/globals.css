@@ -69,6 +69,28 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
+/* A안: 헤더 = 새 메인과 같은 크기(PC 96px). 세부 페이지는 헤더가 스크롤로 올라가고 위치 표시줄(60px)만 고정 */
+[data-concept="concept-a"] {
+  --header-h: 64px;
+}
+@media (min-width: 1024px) {
+  [data-concept="concept-a"] {
+    --header-h: 96px;
+  }
+}
+html:has([data-concept="concept-a"]) {
+  scroll-padding-top: 76px;
+}
+/* A안: 페이지 머리에 제목이 있으므로 본문 첫 제목이 같으면 숨기고, 첫 구간 윗여백을 줄임 */
+[data-concept="concept-a"] .dup-title {
+  display: none;
+}
+[data-concept="concept-a"] .dup-next {
+  margin-top: 0;
+}
+[data-concept="concept-a"] #main > section.wrap:first-child {
+  padding-top: 0;
+}
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);
@@ -274,3 +296,19 @@ body {
   }
 }
 
+
+/* A안(2026-12-03): 세부 본문 한 단계 키움 — IPS 본문 16px/행간 1.9 기준. 12~13px 라벨은 그대로 */
+[data-concept="concept-a"] #main :is(p, li, dd, td) {
+  line-height: 1.8;
+}
+[data-concept="concept-a"] #main .text-\[14\.5px\] { font-size: 15px; }
+[data-concept="concept-a"] #main .text-\[15px\] { font-size: 15.5px; }
+[data-concept="concept-a"] #main .text-\[15\.5px\] { font-size: 16px; }
+@media (min-width: 1024px) {
+  [data-concept="concept-a"] #main .text-\[14px\] { font-size: 15px; }
+  [data-concept="concept-a"] #main .text-\[14\.5px\] { font-size: 16px; }
+  [data-concept="concept-a"] #main .text-\[15px\] { font-size: 16px; }
+  [data-concept="concept-a"] #main .text-\[15\.5px\] { font-size: 17px; }
+  [data-concept="concept-a"] #main .text-\[16px\] { font-size: 17px; }
+  [data-concept="concept-a"] .t-lead { font-size: 18px; }
+}
