@@ -149,7 +149,7 @@ export default function PageShell({ concept, section, current, title, trail = []
       <LocationBarA section={section} current={current} />
       <section className="bg-white">
         <div className="wrap pb-12 pt-14 text-center lg:pb-16 lg:pt-20">
-          <h1 className="text-[32px] font-bold leading-[1.2] tracking-[-0.035em] text-ink [word-break:keep-all] lg:text-[46px]" data-reveal>
+          <h1 className="text-[30px] font-bold leading-[1.2] tracking-[-0.035em] text-ink [word-break:keep-all] lg:text-[38px]" data-reveal>
             {title}
           </h1>
           {slogan && (

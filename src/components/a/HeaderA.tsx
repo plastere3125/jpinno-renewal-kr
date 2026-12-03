@@ -67,7 +67,7 @@ export default function HeaderA() {
                       onMouseEnter={() => setMega(true)}
                       onFocus={() => setMega(true)}
                       aria-current={active ? "true" : undefined}
-                      className={`relative flex h-full w-[104px] items-center justify-center text-[17px] font-bold tracking-[-0.01em] xl:text-[18px] transition-colors xl:w-[128px] ${
+                      className={`relative flex h-full w-[104px] items-center justify-center text-[17px] font-bold tracking-[-0.01em] xl:text-[19px] transition-colors xl:w-[128px] ${
                         overlay ? "text-white/90 hover:text-white" : active ? "text-navy" : "text-ink hover:text-navy"
                       }`}
                     >
