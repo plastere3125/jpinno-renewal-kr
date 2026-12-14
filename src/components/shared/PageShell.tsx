@@ -172,6 +172,8 @@ export default function PageShell({ concept, section, current, title, trail = []
             {visualBelow && <div className="mt-6 flex justify-center lg:mt-8">{visualBelow}</div>}
           </div>
         )}
+        {/* 대표 사진 없는 페이지(홍보센터: 원익·웰크론처럼 목록을 바로 보여 줌)는 채널 아이콘만 제목 아래에 */}
+        {!visual && visualBelow && <div className="wrap -mt-4 flex justify-center pb-8 lg:-mt-6 lg:pb-10">{visualBelow}</div>}
       </section>
       <main id="main">{children}</main>
     </>
