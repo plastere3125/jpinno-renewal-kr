@@ -8,6 +8,7 @@ import { SectionTitle } from "@/components/shared/PageShell";
 import Lines from "@/components/shared/Lines";
 import { ButtonLink, ZoomImage } from "@/components/shared/Widgets";
 import BatteryProcess from "@/components/shared/BatteryProcess";
+import YouTubeFacade from "@/components/shared/YouTubeFacade";
 import CosmeticsProcess from "@/components/shared/CosmeticsProcess";
 
 const sec = "wrap py-16 lg:py-24";
@@ -90,6 +91,17 @@ export default function BusinessView({ concept, b }: { concept: Concept; b: Busi
               ) : (
                 <ZoomImage src={process.image} alt={process.title} className="mx-auto w-fit" imgClass="mx-auto w-full max-w-[820px]" />
               )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {b.video && (
+        <section>
+          <div className={sec}>
+            <SectionTitle eyebrow="Video" title={b.video.title} />
+            <div className="mt-8 max-w-[960px]">
+              <YouTubeFacade id={b.video.id} title={b.video.title} poster={img(b.video.poster)} />
             </div>
           </div>
         </section>

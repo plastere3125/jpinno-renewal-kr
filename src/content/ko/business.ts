@@ -43,6 +43,8 @@ export const BUSINESSES: Business[] = [
     visual: "visual/stock-battery.jpg",
     portrait: "visual/sec01-bg02.jpg",
     relatedProducts: ["mixer", "milling", "reactor"],
+    // 2026-12-14 클라이언트 메일: 공정 3D 영상(국문 P6nRZddtSPU, 영문 Vk4xVL_kLC8는 영문 사이트용)
+    video: { id: "P6nRZddtSPU", title: "이차전지 양극재 생산 공정 3D 영상", poster: "video/yt-P6nRZddtSPU.jpg" },
   },
   {
     slug: "cosmetics",

@@ -4,6 +4,7 @@ import { href, img, type Concept } from "@/lib/site";
 import type { Product, ProductCategory } from "@/lib/types";
 import { SectionTitle } from "@/components/shared/PageShell";
 import { ButtonLink, ProductCard, SpecTable, ZoomImage } from "@/components/shared/Widgets";
+import YouTubeFacade from "@/components/shared/YouTubeFacade";
 
 const sec = "wrap py-16 lg:py-24";
 
@@ -96,6 +97,28 @@ export function ProductDetail({ concept, p }: { concept: Concept; p: Product }) 
                 </ul>
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {p.principle && (
+        <section className={sec}>
+          <SectionTitle eyebrow="Principle" title={p.principle.title} />
+          {/* 모바일은 글자가 읽히는 폭(680px)으로 두고 가로 스크롤 — 이차전지 공정도와 같은 방식 */}
+          <div className="mt-10 overflow-x-auto rounded-[var(--c-radius)] border border-line bg-white p-4 lg:p-10">
+            <ZoomImage src={p.principle.image} alt={p.principle.alt} className="mx-auto w-fit" imgClass="mx-auto w-[680px] max-w-none sm:w-full sm:max-w-[880px]" />
+          </div>
+          <p className="mt-3 text-[13px] text-muted sm:hidden">그림을 좌우로 밀어 전체를 확인할 수 있습니다.</p>
+        </section>
+      )}
+
+      {p.video && (
+        <section className="bg-[var(--c-alt)]">
+          <div className={sec}>
+            <SectionTitle eyebrow="Video" title={p.video.title} />
+            <div className="mt-8 max-w-[960px]">
+              <YouTubeFacade id={p.video.id} title={p.video.title} poster={img(p.video.poster)} />
+            </div>
           </div>
         </section>
       )}

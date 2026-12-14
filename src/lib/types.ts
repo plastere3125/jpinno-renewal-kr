@@ -40,6 +40,10 @@ export type Product = {
   /** 구동 과정 등 단계 이미지 */
   steps?: { title: string; image: string }[];
   compare?: { title: string; image: string }[];
+  /** 원리 일러스트(클라이언트 제공 원본을 CI 색으로 변환) */
+  principle?: { title: string; image: string; alt: string };
+  /** 유튜브 소개 영상(국문) */
+  video?: { id: string; title: string; poster: string };
 };
 
 export type ProductCategory = {
@@ -62,6 +66,8 @@ export type Business = {
   portrait: string;
   /** 연관 제품 카테고리 slug */
   relatedProducts: string[];
+  /** 유튜브 소개 영상(국문) */
+  video?: { id: string; title: string; poster: string };
 };
 
 export type Certification = {

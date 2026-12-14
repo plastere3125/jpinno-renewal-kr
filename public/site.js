@@ -55,7 +55,7 @@
   var sync = function () { var p = v.paused; vt.querySelector("use").setAttribute("href", p ? "#i-play" : "#i-pause"); vt.setAttribute("aria-label", p ? "배경 영상 재생" : "배경 영상 일시정지"); };
   var mob = matchMedia("(max-width: 767px)").matches;
   if (mob) v.poster = "assets/hero/poster-m-261203.jpg";
-  var loadVideo = function () { if (!v.getAttribute("src")) { v.src = mob ? "assets/hero/hero-m-261203.mp4" : "assets/hero/hero-261203.mp4"; v.preload = "auto"; } };
+  var loadVideo = function () { if (!v.getAttribute("src")) { v.src = mob ? "assets/hero/hero-m-261214.mp4" : "assets/hero/hero-261214.mp4"; v.preload = "auto"; } };
   if (!slow && !reduceMQ.matches) { loadVideo(); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
   vt.addEventListener("click", function () { if (v.paused) { loadVideo(); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
   v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();

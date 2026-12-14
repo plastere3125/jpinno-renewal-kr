@@ -374,6 +374,13 @@ export const PRODUCTS: Product[] = [
       { title: "화장품⁠·⁠제약", text: "크림, 연고, 고농도 겔 제품 혼합" },
       { title: "전자재료", text: "세라믹 슬러리, 고체 함량이 높은 MLCC 전극 페이스트" },
     ],
+    // 2026-12-14 클라이언트 메일: 믹서 원리(임펠러 궤적) 일러스트 + 소개 영상(국문 gydsuLAkyeg, 영문 ikwyINwZt2I는 영문 사이트용)
+    principle: {
+      title: "PDH-⁠MIXER 믹싱 원리",
+      image: "products/diagram/pdh-impeller-trajectory.svg",
+      alt: "트위스트 블레이드와 디스퍼저 블레이드 구조, 위에서 본 임펠러, 블레이드별 공전·자전 궤적과 4개 임펠러가 만드는 전체 궤적. 총 4개의 임펠러가 만드는 공전, 자전 운동은 탱크 안에 믹싱 사각지대(Dead Zone)가 없는 완벽한 믹싱을 완성합니다.",
+    },
+    video: { id: "gydsuLAkyeg", title: "PDH 믹서 소개 영상", poster: "video/yt-gydsuLAkyeg.jpg" },
   },
   {
     slug: "agi-homo-mixer",
