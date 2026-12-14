@@ -5,13 +5,14 @@ import { PROJECTS } from "@/content/ko/tech";
 import { href, img, type Concept, keepLast } from "@/lib/site";
 import type { Business } from "@/lib/types";
 import { SectionTitle } from "@/components/shared/PageShell";
-import Lines from "@/components/shared/Lines";
 import { ButtonLink, ZoomImage } from "@/components/shared/Widgets";
 import BatteryProcess from "@/components/shared/BatteryProcess";
 import YouTubeFacade from "@/components/shared/YouTubeFacade";
 import CosmeticsProcess from "@/components/shared/CosmeticsProcess";
 
 const sec = "wrap py-16 lg:py-24";
+// 강제 줄바꿈 해제 + " - " 앞뒤 붙임(하이픈이 줄 끝에 남지 않게)
+const flat = (t: string) => t.replace(/\s*\n\s*/g, " ").replace(/ - /g, "\u00a0-\u00a0");
 // 11/30 이차전지 공정도 SVG 재작업본(BatteryProcess) — 사용자 지시로 보관만 하고 원본 이미지 표시. true로 바꾸면 새 도면 사용
 const SHOW_NEW_BATTERY_DIAGRAM = true;
 
@@ -26,21 +27,26 @@ export default function BusinessView({ concept, b }: { concept: Concept; b: Busi
   return (
     <>
       <section className={sec}>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 min-[1400px]:grid-cols-[1fr_1.55fr]!">
+        {/* 2026-12-14 사용자 지적(제목 아래 본문 배열 어색): 상단 리드 중복 제거 → 첫 요약을 왼쪽 큰 문장으로, 본문 강제 줄바꿈 해제 */}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <p className="dup-title sub-eyebrow text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--c-eyebrow)]">{b.nameEn}</p>
             <h2 className="dup-title mt-2 text-[26px] font-semibold leading-snug tracking-[-0.02em] text-[var(--c-heading)] lg:text-[34px]">{b.name}</h2>
-            <ul className="dup-next mt-6 space-y-2.5 border-l-2 border-sky pl-5 text-[15.5px] leading-relaxed text-ink">
-              {b.summary.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
+            <p className="text-balance text-[22px] font-semibold leading-[1.5] tracking-[-0.02em] text-[var(--c-heading)] [word-break:keep-all] lg:text-[27px]">{flat(b.summary[0])}</p>
+            {b.summary.length > 1 && (
+              <ul className="mt-7 space-y-3 border-t border-line pt-6 text-[15.5px] leading-relaxed text-ink/80 [word-break:keep-all]">
+                {b.summary.slice(1).map((s) => (
+                  <li key={s} className="flex gap-3">
+                    <span aria-hidden className="mt-[0.72em] size-1 shrink-0 rounded-full bg-navy" />
+                    {flat(s)}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          <div className="prose-ko text-[16px] leading-[1.85] text-ink/85">
+          <div className="prose-ko text-pretty text-[16px] leading-[1.85] text-ink/85 [word-break:keep-all] lg:text-[17px]">
             {b.intro.map((p) => (
-              <p key={p}>
-                <Lines text={p} wide />
-              </p>
+              <p key={p}>{flat(p)}</p>
             ))}
           </div>
         </div>

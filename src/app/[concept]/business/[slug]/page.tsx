@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ concept: stri
   const concept = c as Concept;
   const b = BUSINESSES.find((x) => x.slug === slug)!;
   return (
-    <PageShell concept={concept} section="business" current={slug} title={b.name} visual={b.visual} lead={b.summary[0]}>
+    <PageShell concept={concept} section="business" current={slug} title={b.name} visual={b.visual} lead="">
       <BusinessView concept={concept} b={b} />
     </PageShell>
   );
